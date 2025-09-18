@@ -1,0 +1,1773 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bautizo y Cumpleaños - Moana Bebé</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&family=Comfortaa:wght@300;400;700&family=Fredoka+One&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Comfortaa', cursive;
+            background: linear-gradient(135deg, #87CEEB 0%, #98E4FF 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+        
+        /* Controles de música flotantes */
+        .music-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            border-radius: 50px;
+            padding: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+        
+        .music-btn {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            color: white;
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .music-btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 8px 20px rgba(255,107,107,0.4);
+        }
+        
+        .music-btn.playing {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .container {
+            max-width: 400px;
+            margin: 0 auto;
+            background: linear-gradient(135deg, 
+                rgba(135, 206, 235, 0.95) 0%, 
+                rgba(152, 228, 255, 0.95) 20%, 
+                rgba(255, 248, 220, 0.95) 40%, 
+                rgba(255, 228, 181, 0.95) 60%, 
+                rgba(240, 230, 140, 0.95) 80%, 
+                rgba(135, 206, 235, 0.95) 100%);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            border-radius: 25px;
+            overflow: hidden;
+            position: relative;
+            backdrop-filter: blur(15px);
+            border: 3px solid rgba(255, 255, 255, 0.4);
+            /* Patrón de ondas como fondo interno */
+            background-image: 
+                radial-gradient(circle at 20% 50%, rgba(78, 205, 196, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                linear-gradient(135deg, 
+                    rgba(135, 206, 235, 0.95) 0%, 
+                    rgba(152, 228, 255, 0.95) 20%, 
+                    rgba(255, 248, 220, 0.95) 40%, 
+                    rgba(255, 228, 181, 0.95) 60%, 
+                    rgba(240, 230, 140, 0.95) 80%, 
+                    rgba(135, 206, 235, 0.95) 100%);
+            background-size: 200px 200px, 150px 150px, 180px 180px, cover;
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+        
+        @keyframes backgroundShift {
+            0%, 100% { background-position: 0% 0%, 100% 100%, 50% 50%, 0% 0%; }
+            25% { background-position: 100% 0%, 0% 50%, 80% 20%, 0% 0%; }
+            50% { background-position: 100% 100%, 50% 0%, 20% 80%, 0% 0%; }
+            75% { background-position: 0% 100%, 80% 80%, 60% 40%, 0% 0%; }
+        }
+        
+        /* Decoración de ondas oceánicas mejorada */
+        .wave-decoration {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 120px;
+            background: linear-gradient(135deg, #4ECDC4, #44A08D, #2E8B57);
+            clip-path: polygon(0 0, 100% 0, 100% 70%, 80% 80%, 60% 75%, 40% 85%, 20% 75%, 0 85%);
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        /* Animación de ondas dentro del header */
+        .wave-decoration::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            right: -100%;
+            height: 100%;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 20px,
+                rgba(255,255,255,0.1) 20px,
+                rgba(255,255,255,0.1) 40px
+            );
+            animation: waveMove 8s linear infinite;
+        }
+        
+        @keyframes waveMove {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(50%); }
+        }
+        
+        .header {
+            padding: 140px 20px 40px;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            background: linear-gradient(135deg, 
+                rgba(255,248,220,0.6), 
+                rgba(255,240,245,0.6), 
+                rgba(240,248,255,0.6));
+            /* Patrón de flores tropicales */
+            background-image: 
+                radial-gradient(circle at 15% 15%, rgba(255, 107, 107, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 85% 25%, rgba(78, 205, 196, 0.1) 0%, transparent 25%),
+                radial-gradient(circle at 45% 5%, rgba(255, 215, 0, 0.1) 0%, transparent 20%);
+        }
+        
+        .title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 2.2rem;
+            color: #2E8B57;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 10px;
+            animation: bounce 2s ease-in-out infinite;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            color: #FF6B6B;
+            font-weight: 400;
+            margin-bottom: 20px;
+        }
+        
+        .main-image {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            border: 6px solid #FFD700;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            display: block;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+            animation: float 3s ease-in-out infinite;
+            position: relative;
+        }
+        
+        /* Efecto de brillo alrededor de la imagen principal */
+        .main-image::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, #FFD700, #FF6B6B, #4ECDC4, #FFD700);
+            z-index: -1;
+            animation: rotate 8s linear infinite;
+        }
+        
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+        
+        .baby-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #FF6B6B;
+            text-align: center;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            font-weight: 600;
+            position: relative;
+        }
+        
+        /* Elementos decorativos alrededor del nombre */
+        .baby-name::before,
+        .baby-name::after {
+            content: '🌺';
+            position: absolute;
+            font-size: 1.5rem;
+            top: 50%;
+            transform: translateY(-50%);
+            animation: sparkle 3s ease-in-out infinite;
+        }
+        
+        .baby-name::before {
+            left: -40px;
+        }
+        
+        .baby-name::after {
+            right: -40px;
+            animation-delay: 1.5s;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.7; transform: translateY(-50%) scale(1); }
+            50% { opacity: 1; transform: translateY(-60%) scale(1.2); }
+        }
+        
+        .event-details {
+            padding: 25px;
+            margin: 20px;
+            border-radius: 25px;
+            background: linear-gradient(135deg, 
+                rgba(255,248,220,0.95), 
+                rgba(255,240,245,0.95), 
+                rgba(240,248,255,0.95));
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            border: 2px solid rgba(255,215,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Patrón de conchas marinas */
+        .event-details::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 10% 20%, rgba(78, 205, 196, 0.05) 0%, transparent 30%),
+                radial-gradient(circle at 80% 80%, rgba(255, 215, 0, 0.05) 0%, transparent 30%),
+                radial-gradient(circle at 40% 40%, rgba(255, 107, 107, 0.05) 0%, transparent 25%);
+            background-size: 80px 80px, 60px 60px, 50px 50px;
+            pointer-events: none;
+        }
+        
+        .event-info {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 20px;
+            margin: 20px 0;
+            border-left: 6px solid #4ECDC4;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Animación de burbujas en cada evento */
+        .event-info::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: 
+                radial-gradient(circle at 20% 80%, rgba(135, 206, 235, 0.1) 0%, transparent 15%),
+                radial-gradient(circle at 80% 20%, rgba(135, 206, 235, 0.08) 0%, transparent 12%),
+                radial-gradient(circle at 40% 30%, rgba(135, 206, 235, 0.06) 0%, transparent 10%);
+            background-size: 30px 30px, 20px 20px, 15px 15px;
+            animation: bubbles 15s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes bubbles {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-10px) scale(1.1); opacity: 0.6; }
+        }
+        
+        .event-title {
+            font-family: 'Fredoka One', cursive;
+            color: #2E8B57;
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 600;
+        }
+        
+        .event-date, .event-time, .event-location {
+            color: #555;
+            font-size: 1rem;
+            margin: 8px 0;
+            padding-left: 25px;
+            font-weight: 400;
+        }
+        
+        /* Botón de mapa mejorado */
+        .map-button {
+            background: linear-gradient(135deg, #4ECDC4, #44A08D);
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Comfortaa', cursive;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 15px;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .map-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .map-button:hover::before {
+            left: 100%;
+        }
+        
+        .map-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(78, 205, 196, 0.4);
+        }
+        
+        .decorative-image-section {
+            margin: 25px 20px;
+            text-align: center;
+        }
+        
+        .decorative-frame {
+            position: relative;
+            border-radius: 25px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            border: 5px solid;
+            border-image: linear-gradient(45deg, #FFD700, #FF6B6B, #4ECDC4, #FFD700) 1;
+            background: linear-gradient(45deg, #FFD700, #FFA500);
+            padding: 8px;
+            animation: borderGlow 4s ease-in-out infinite;
+        }
+        
+        @keyframes borderGlow {
+            0%, 100% { filter: brightness(1) saturate(1); }
+            50% { filter: brightness(1.2) saturate(1.3); }
+        }
+        
+        .decorative-main-image {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 18px;
+            display: block;
+        }
+        
+        .image-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            padding: 20px;
+            border-radius: 0 0 18px 18px;
+        }
+        
+        .overlay-text {
+            color: white;
+            text-align: center;
+        }
+        
+        .overlay-title {
+            display: block;
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .overlay-subtitle {
+            display: block;
+            font-family: 'Comfortaa', cursive;
+            font-size: 1rem;
+            font-weight: 300;
+            opacity: 0.9;
+        }
+        
+        .photo-gallery {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin: 25px 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255,255,255,0.8), rgba(240,248,255,0.8));
+            border-radius: 25px;
+            border: 2px dashed #4ECDC4;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 130px;
+            border-radius: 20px;
+            border: 4px solid #FFD700;
+            object-fit: cover;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+        }
+        
+        .gallery-image::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            border-radius: 20px;
+            background: linear-gradient(45deg, #FFD700, #FF6B6B, #4ECDC4);
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .gallery-image:hover::before {
+            opacity: 1;
+        }
+        
+        .gallery-image:hover {
+            transform: scale(1.05) rotate(2deg);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.2);
+        }
+        
+        .countdown-section {
+            background: linear-gradient(135deg, 
+                rgba(152, 251, 152, 0.9), 
+                rgba(144, 238, 144, 0.9), 
+                rgba(135, 206, 235, 0.9));
+            padding: 25px;
+            margin: 25px 20px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Estrellas brillantes de fondo */
+        .countdown-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(2px 2px at 20px 30px, #FFD700, transparent),
+                radial-gradient(2px 2px at 40px 70px, #FF6B6B, transparent),
+                radial-gradient(1px 1px at 90px 40px, #4ECDC4, transparent),
+                radial-gradient(1px 1px at 130px 80px, #FFD700, transparent),
+                radial-gradient(2px 2px at 160px 30px, #FF6B6B, transparent);
+            background-repeat: repeat;
+            background-size: 200px 100px;
+            animation: starTwinkle 8s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes starTwinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.1); }
+        }
+        
+        .countdown-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #2E8B57;
+            margin-bottom: 15px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .countdown-timer {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .countdown-item {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px 5px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 2px solid rgba(78, 205, 196, 0.3);
+            transition: all 0.3s ease;
+        }
+        
+        .countdown-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+        
+        .countdown-number {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #FF6B6B;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .countdown-label {
+            font-size: 0.8rem;
+            color: #666;
+            text-transform: uppercase;
+            margin-top: 5px;
+        }
+        
+        .message-section {
+            background: linear-gradient(135deg, 
+                rgba(255, 228, 225, 0.95), 
+                rgba(255, 240, 245, 0.95), 
+                rgba(240, 248, 255, 0.95));
+            padding: 30px;
+            margin: 25px 20px;
+            border-radius: 25px;
+            text-align: center;
+            box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+            position: relative;
+            border: 2px solid rgba(255, 182, 193, 0.3);
+        }
+        
+        .message-section::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 20px;
+            font-size: 3rem;
+            color: #FFB6C1;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .message-section::after {
+            content: '"';
+            position: absolute;
+            bottom: 10px;
+            right: 20px;
+            font-size: 3rem;
+            color: #FFB6C1;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .message-text {
+            font-family: 'Dancing Script', cursive;
+            font-style: italic;
+            color: #8B4513;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            font-weight: 500;
+        }
+        
+        .rsvp-section {
+            background: linear-gradient(135deg, 
+                rgba(255, 228, 225, 0.95), 
+                rgba(255, 240, 245, 0.95));
+            padding: 25px;
+            margin: 25px 20px;
+            border-radius: 25px;
+            text-align: center;
+            border: 3px solid rgba(255,182,193,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Patrón de corazones flotantes */
+        .rsvp-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(255, 107, 107, 0.08) 0%, transparent 20%),
+                radial-gradient(circle at 85% 80%, rgba(255, 107, 107, 0.06) 0%, transparent 20%),
+                radial-gradient(circle at 50% 50%, rgba(255, 107, 107, 0.04) 0%, transparent 25%);
+            background-size: 60px 60px, 40px 40px, 80px 80px;
+            animation: heartFloat 12s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes heartFloat {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.7; }
+            50% { transform: translateY(-5px) scale(1.05); opacity: 1; }
+        }
+        
+        .rsvp-title {
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.5rem;
+            color: #2E8B57;
+            margin-bottom: 20px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .rsvp-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 20px 0;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .rsvp-button {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            color: white;
+            padding: 15px 25px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Fredoka One', cursive;
+            font-size: 1.1rem;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255,107,107,0.3);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .rsvp-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.6s;
+        }
+        
+        .rsvp-button:hover::before {
+            left: 100%;
+        }
+        
+        .rsvp-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 25px rgba(255,107,107,0.4);
+        }
+        
+        .rsvp-button.whatsapp {
+            background: linear-gradient(135deg, #25D366, #128C7E);
+        }
+        
+        .rsvp-button.whatsapp:hover {
+            box-shadow: 0 12px 25px rgba(37,211,102,0.4);
+        }
+        
+        /* Formulario de confirmación */
+        .attendance-form {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 20px;
+            border-radius: 20px;
+            margin-top: 20px;
+            border: 3px dashed #4ECDC4;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .form-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.4rem;
+            color: #2E8B57;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+        
+        .form-group {
+            margin: 15px 0;
+            text-align: left;
+        }
+        
+        .form-group label {
+            display: block;
+            color: #2E8B57;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #E0E0E0;
+            border-radius: 10px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+        
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: #4ECDC4;
+            box-shadow: 0 0 10px rgba(78, 205, 196, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .submit-btn {
+            background: linear-gradient(135deg, #2E8B57, #4ECDC4);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Fredoka One', cursive;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1.1rem;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .submit-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .submit-btn:hover::before {
+            left: 100%;
+        }
+        
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(46,139,87,0.3);
+        }
+        
+        .parents-section {
+            background: linear-gradient(135deg, 
+                rgba(255,248,220,0.95), 
+                rgba(255,240,245,0.95));
+            padding: 25px;
+            margin: 25px 20px;
+            border-radius: 25px;
+            text-align: center;
+            border: 2px dashed #FFD700;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Patrón de flores tropical para padres */
+        .parents-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(255, 215, 0, 0.08) 0%, transparent 25%),
+                radial-gradient(circle at 80% 70%, rgba(255, 215, 0, 0.06) 0%, transparent 25%),
+                radial-gradient(circle at 50% 20%, rgba(255, 215, 0, 0.04) 0%, transparent 20%);
+            background-size: 50px 50px, 70px 70px, 30px 30px;
+            animation: floralSway 10s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes floralSway {
+            0%, 100% { transform: translateX(0) translateY(0); opacity: 0.6; }
+            50% { transform: translateX(3px) translateY(-2px); opacity: 0.8; }
+        }
+        
+        .parents-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            color: #8B4513;
+            margin-bottom: 15px;
+            font-weight: 600;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .parents-names {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.1rem;
+            color: #2E8B57;
+            line-height: 1.6;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .decorative-border {
+            background: linear-gradient(90deg, #FFD700, #FF6B6B, #4ECDC4, #FFD700);
+            height: 4px;
+            margin: 20px 0;
+            border-radius: 2px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .decorative-border::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6), transparent);
+            animation: borderShine 3s ease-in-out infinite;
+        }
+        
+        @keyframes borderShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+        
+        .footer {
+            background: linear-gradient(135deg, #4ECDC4, #44A08D, #2E8B57);
+            padding: 25px;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        /* Ondas del océano en el footer */
+        .footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                linear-gradient(0deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%),
+                linear-gradient(90deg, transparent 20%, rgba(255,255,255,0.05) 50%, transparent 80%);
+            background-size: 100% 20px, 40px 100%;
+            animation: oceanWaves 6s ease-in-out infinite;
+            pointer-events: none;
+        }
+        
+        @keyframes oceanWaves {
+            0%, 100% { transform: translateX(0) translateY(0); opacity: 0.7; }
+            50% { transform: translateX(5px) translateY(-2px); opacity: 1; }
+        }
+        
+        .footer-decorations {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            letter-spacing: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-text {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.3rem;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .floating-elements {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            pointer-events: none;
+            overflow: hidden;
+            z-index: 0;
+        }
+        
+        .floating-emoji {
+            position: absolute;
+            font-size: 1.8rem;
+            animation: float-around 10s ease-in-out infinite;
+            opacity: 0.4;
+        }
+        
+        .floating-emoji:nth-child(1) { top: 15%; left: 8%; animation-delay: 0s; }
+        .floating-emoji:nth-child(2) { top: 25%; right: 12%; animation-delay: 2s; }
+        .floating-emoji:nth-child(3) { top: 45%; left: 5%; animation-delay: 4s; }
+        .floating-emoji:nth-child(4) { bottom: 35%; right: 8%; animation-delay: 6s; }
+        .floating-emoji:nth-child(5) { bottom: 15%; left: 15%; animation-delay: 1s; }
+        .floating-emoji:nth-child(6) { top: 35%; right: 5%; animation-delay: 3s; }
+        
+        .music-note {
+            display: inline-block;
+            animation: bounce 1.5s ease-in-out infinite;
+            margin: 0 5px;
+        }
+        
+        /* Modales */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.95), 
+                rgba(240, 248, 255, 0.95));
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 350px;
+            width: 90%;
+            text-align: center;
+            border: 3px solid rgba(78, 205, 196, 0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .modal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 30% 20%, rgba(78, 205, 196, 0.1) 0%, transparent 30%),
+                radial-gradient(circle at 70% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 30%);
+            pointer-events: none;
+        }
+        
+        .close-modal {
+            background: linear-gradient(135deg, #FF6B6B, #FF8E53);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-top: 15px;
+            font-family: 'Comfortaa', cursive;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .close-modal:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.4);
+        }
+        
+        /* Efecto de partículas mágicas */
+        .magic-particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            animation: particleFloat 8s linear infinite;
+        }
+        
+        .particle:nth-child(odd) {
+            background: rgba(255, 215, 0, 0.6);
+            animation-duration: 6s;
+        }
+        
+        .particle:nth-child(even) {
+            background: rgba(78, 205, 196, 0.6);
+            animation-duration: 10s;
+        }
+        
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) translateX(0) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) translateX(100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(3deg); }
+        }
+        
+        @keyframes float-around {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            25% { transform: translateY(-20px) translateX(15px) rotate(5deg); }
+            50% { transform: translateY(-15px) translateX(-10px) rotate(-3deg); }
+            75% { transform: translateY(-25px) translateX(20px) rotate(8deg); }
+        }
+        
+        /* Responsive mejoras */
+        @media (max-width: 480px) {
+            .container {
+                margin: 10px;
+                max-width: calc(100% - 20px);
+            }
+            
+            .title {
+                font-size: 1.8rem;
+            }
+            
+            .baby-name {
+                font-size: 2rem;
+            }
+            
+            .baby-name::before,
+            .baby-name::after {
+                display: none;
+            }
+            
+            .countdown-timer {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 15px;
+            }
+            
+            .photo-gallery {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            
+            .gallery-image {
+                height: 200px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Controles de música flotantes -->
+    <div class="music-controls">
+        <button class="music-btn" id="musicToggle" onclick="toggleMusic()" title="Reproducir música de Moana">🎵</button>
+    </div>
+    
+    <!-- Audio de fondo -->
+    <audio id="backgroundMusic" loop preload="auto">
+        <source src="./audio/Moana - Letra Cuán lejos voy (Me llama)- lyrics - Julio k.mp3" type="audio/mp3">
+    </audio>
+    
+    <!-- Partículas mágicas -->
+    <div class="magic-particles" id="magicParticles"></div>
+    
+    <div class="floating-elements">
+        <div class="floating-emoji">🌺</div>
+        <div class="floating-emoji">🐚</div>
+        <div class="floating-emoji">🌊</div>
+        <div class="floating-emoji">🏝️</div>
+        <div class="floating-emoji">🌴</div>
+        <div class="floating-emoji">⭐</div>
+    </div>
+    
+    <div class="container">
+        <div class="wave-decoration"></div>
+        
+        <div class="header">
+            <h1 class="title">¡Celebremos Juntos!</h1>
+            <p class="subtitle">Bautizo & Primer Cumpleaños</p>
+            <img id="mainImage" class="main-image" src="./imagenes/images.jfif" alt="Foto del bebé">
+        </div>
+        
+        <div class="baby-name">Aisha Seyran</div>
+        
+        <div class="event-details">
+            <div class="event-info">
+                <h3 class="event-title">
+                    ⛪ Santa Misa
+                </h3>
+                <div class="event-date">📅 Sábado 22 de Febrero, 2025</div>
+                <div class="event-time">🕕 Hora: 06:00 pm</div>
+                <div class="event-location">📍 Parroquia de la Paz, Cochabamba</div>
+                <a href="https://maps.google.com/maps?q=Parroquia+de+la+Paz+Cochabamba" target="_blank" class="map-button">📍 Ver Mapa</a>
+            </div>
+            
+            <div class="event-info">
+                <h3 class="event-title">
+                    🎉 Recepción
+                </h3>
+                <div class="event-date">📅 Sábado 22 de Febrero, 2025</div>
+                <div class="event-time">🕗 Hora: 08:00 pm</div>
+                <div class="event-location">📍 Eventos Villa Marina, Cochabamba</div>
+                <a href="https://maps.google.com/maps?q=Eventos+Villa+Marina+Cochabamba" target="_blank" class="map-button">📍 Ver Mapa</a>
+            </div>
+        </div>
+        
+        <div class="decorative-image-section">
+            <div class="decorative-frame">
+                <img id="decorativeImage" class="decorative-main-image" src="./imagenes/image.png" alt="Lugar de celebración">
+            </div>
+        </div>
+        
+        <div class="countdown-section">
+            <h3 class="countdown-title">¡Solo faltan!</h3>
+            <div class="countdown-timer">
+                <div class="countdown-item">
+                    <div class="countdown-number" id="days">45</div>
+                    <div class="countdown-label">Días</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="hours">12</div>
+                    <div class="countdown-label">Horas</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="minutes">30</div>
+                    <div class="countdown-label">Minutos</div>
+                </div>
+                <div class="countdown-item">
+                    <div class="countdown-number" id="seconds">15</div>
+                    <div class="countdown-label">Segundos</div>
+                </div>
+            </div>
+        </div>      
+        <div class="message-section">
+            <p class="message-text">
+                Como el océano que abraza la isla, nuestro amor abraza este momento especial. 
+                Ven a celebrar con nosotros mientras nuestra pequeña princesa comienza su aventura 
+                en la fe y en la vida. ¡Tu presencia hará este día aún más mágico!
+            </p>
+        </div>
+        
+        <div class="rsvp-section">
+            <h3 class="rsvp-title">
+                <span class="music-note">🎵</span>
+                ¡Confirma tu Asistencia!
+                <span class="music-note">🎵</span>
+            </h3>
+            <p style="color: #2E8B57; margin-bottom: 20px; font-style: italic;">
+                Por favor confirma tu asistencia para que podamos preparar todo con amor
+            </p>
+            
+            <div class="rsvp-buttons">
+                <a href="tel:+59178945612" class="rsvp-button">📞 Llamar Ahora</a>
+                <a href="https://wa.me/59178945612?text=¡Hola! Confirmo mi asistencia al bautizo y cumpleaños de Aisha Seyran el 22 de febrero. 🌺" target="_blank" class="rsvp-button whatsapp">💬 WhatsApp</a>
+            </div>
+            
+            <!-- Formulario de confirmación -->
+            <div class="attendance-form">
+                <h4 class="form-title">🌺 O llena este formulario 🌺</h4>
+                <form id="attendanceForm">
+                    <div class="form-group">
+                        <label>🏝️ Tu nombre completo:</label>
+                        <input type="text" name="name" required placeholder="Escribe tu nombre">
+                    </div>
+                    <div class="form-group">
+                        <label>🌊 ¿Confirmas tu asistencia?</label>
+                        <select name="attendance" required>
+                            <option value="">Selecciona una opción</option>
+                            <option value="Si confirmo">🌺 Sí, asistiré con mucho gusto</option>
+                            <option value="No podre asistir">🐚 No podré asistir</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>🌴 ¿Cuántas personas asistirán?</label>
+                        <select name="guests">
+                            <option value="1">1 persona</option>
+                            <option value="2">2 personas</option>
+                            <option value="3">3 personas</option>
+                            <option value="4">4 personas</option>
+                            <option value="5+">5 o más personas</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>⭐ Mensaje especial para Aisha Seyran (opcional):</label>
+                        <input type="text" name="message" placeholder="Deja un mensaje cariñoso para nuestra pequeña Moana">
+                    </div>
+                    <button type="submit" class="submit-btn">🌺 Confirmar Asistencia</button>
+                </form>
+            </div>
+        </div>
+        
+        <div class="parents-section">
+            <h3 class="parents-title">Con el amor infinito de sus Padres</h3>
+            <div class="parents-names">
+                Carlos Rodríguez Mendoza<br>
+                &<br>
+                María Elena Vásquez Díaz
+            </div>
+            <div class="decorative-border"></div>
+            <h4 class="parents-title" style="font-size: 1.3rem;">Sus Padrinos de Honor</h4>
+            <div class="parents-names">
+                Ana Isabel Rodríguez López
+            </div>
+        </div>
+        
+        <div class="footer">
+            <div class="footer-decorations">🌊 🐚 🌺 🐚 🌊</div>
+            <p class="footer-text">
+                ✨ Con amor y bendiciones ✨<br>
+                Familia Rodríguez Vásquez
+            </p>
+        </div>
+    </div>
+    
+    <!-- Modal para ver imágenes -->
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <img id="modalImage" style="width: 100%; border-radius: 10px; margin-bottom: 15px;" src="" alt="">
+            <button class="close-modal" onclick="closeImageModal()">Cerrar</button>
+        </div>
+    </div>
+    
+    <!-- Modal de confirmación -->
+    <div id="confirmationModal" class="modal">
+        <div class="modal-content">
+            <h3 style="color: #2E8B57; margin-bottom: 15px; font-family: 'Dancing Script', cursive; position: relative; z-index: 1;">🌺 ¡Gracias por confirmar! 🌺</h3>
+            <p style="color: #666; line-height: 1.6; position: relative; z-index: 1;">Tu confirmación ha sido recibida. ¡Te esperamos en esta celebración especial junto al océano de amor que rodea a nuestra pequeña Aisha Seyran!</p>
+            <button class="close-modal" onclick="closeConfirmationModal()">🏝️ Cerrar</button>
+        </div>
+    </div>
+    
+    <script>
+        let musicPlaying = false;
+        const music = document.getElementById('backgroundMusic');
+        const musicBtn = document.getElementById('musicToggle');
+        
+        // Función para reproducir/pausar música
+        function toggleMusic() {
+            if (musicPlaying) {
+                music.pause();
+                musicBtn.textContent = '🎵';
+                musicBtn.classList.remove('playing');
+                musicPlaying = false;
+            } else {
+                // Cambiar a una URL de música temática de Moana (puedes reemplazar con tu canción favorita)
+                music.src = "./audio/Moana - Letra Cuán lejos voy (Me llama)- lyrics - Julio k.mp3"; // Cambiar por música de Moana
+                music.volume = 0.3;
+                
+                music.play().then(() => {
+                    musicBtn.textContent = '🔊';
+                    musicBtn.classList.add('playing');
+                    musicPlaying = true;
+                }).catch(() => {
+                    alert('🌊 Para reproducir la música de Moana, necesitas hacer clic primero en el botón 🎵');
+                });
+            }
+        }
+        
+        // Contador regresivo animado
+        function updateCountdown() {
+            const eventDate = new Date('2025-09-27T12:00:00').getTime();
+            const now = new Date().getTime();
+            const distance = eventDate - now;
+            
+            if (distance > 0) {
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+                
+                document.getElementById('days').textContent = days;
+                document.getElementById('hours').textContent = hours;
+                document.getElementById('minutes').textContent = minutes;
+                document.getElementById('seconds').textContent = seconds;
+            }
+        }
+        
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+        
+        // Crear partículas mágicas
+        function createMagicParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 8 + 's';
+            document.getElementById('magicParticles').appendChild(particle);
+            
+            setTimeout(() => {
+                particle.remove();
+            }, 8000);
+        }
+        
+        // Crear partículas cada 500ms
+        setInterval(createMagicParticle, 500);
+        
+        // Función para abrir modal de imagen
+        function openImageModal(src) {
+            document.getElementById('modalImage').src = src;
+            document.getElementById('imageModal').style.display = 'flex';
+        }
+        
+        // Función para cerrar modal de imagen
+        function closeImageModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+        
+        // Función para cerrar modal de confirmación
+        function closeConfirmationModal() {
+            document.getElementById('confirmationModal').style.display = 'none';
+        }
+        
+        // Manejar envío del formulario de asistencia
+        document.getElementById('attendanceForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            const name = formData.get('name');
+            const attendance = formData.get('attendance');
+            const guests = formData.get('guests');
+            const message = formData.get('message');
+            
+            // Simular envío (aquí puedes agregar integración con tu backend)
+            console.log('Confirmación recibida:', { name, attendance, guests, message });
+            
+            // Mostrar modal de confirmación
+            document.getElementById('confirmationModal').style.display = 'flex';
+            
+            // Limpiar formulario
+            this.reset();
+        });
+        
+        // Efectos de click con ondas oceánicas
+        document.addEventListener('click', function(e) {
+            const ripple = document.createElement('div');
+            ripple.style.position = 'fixed';
+            ripple.style.width = '30px';
+            ripple.style.height = '30px';
+            ripple.style.borderRadius = '50%';
+            ripple.style.background = 'rgba(78, 205, 196, 0.4)';
+            ripple.style.left = (e.clientX - 15) + 'px';
+            ripple.style.top = (e.clientY - 15) + 'px';
+            ripple.style.pointerEvents = 'none';
+            ripple.style.animation = 'ripple 1.2s ease-out';
+            ripple.style.zIndex = '9999';
+            
+            document.body.appendChild(ripple);
+            
+            setTimeout(() => {
+                ripple.remove();
+            }, 1200);
+        });
+        
+        // CSS para el efecto de ondas
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes ripple {
+                0% {
+                    transform: scale(0);
+                    opacity: 1;
+                }
+                100% {
+                    transform: scale(20);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+        
+        // Animación de entrada suave
+        window.addEventListener('load', function() {
+            document.querySelector('.container').style.animation = 'fadeInUp 1.5s ease-out';
+        });
+        
+        const fadeStyle = document.createElement('style');
+        fadeStyle.textContent = `
+            @keyframes fadeInUp {
+                0% {
+                    opacity: 0;
+                    transform: translateY(50px);
+                }
+                100% {
+                    opacity: 1;
+                    transform: translateY(0);
+                }
+            }
+        `;
+        document.head.appendChild(fadeStyle);
+        
+        // Crear corazones/elementos flotantes temáticos de Moana
+        function createFloatingElement() {
+            const element = document.createElement('div');
+            element.style.position = 'fixed';
+            element.style.fontSize = '1.5rem';
+            element.style.pointerEvents = 'none';
+            element.style.zIndex = '10';
+            element.style.opacity = '0.6';
+            
+            const moanaElements = ['🌺', '🐚', '⭐', '🌊', '🏝️', '🦜', '🥥'];
+            element.textContent = moanaElements[Math.floor(Math.random() * moanaElements.length)];
+            
+            element.style.left = Math.random() * 100 + 'vw';
+            element.style.top = '100vh';
+            element.style.animation = `floatUp ${Math.random() * 3 + 4}s ease-in-out`;
+            
+            document.body.appendChild(element);
+            
+            setTimeout(() => {
+                element.remove();
+            }, 7000);
+        }
+        
+        // Crear elementos flotantes cada 3 segundos
+        setInterval(createFloatingElement, 3000);
+        
+        // CSS para animación de elementos flotantes
+        const floatStyle = document.createElement('style');
+        floatStyle.textContent = `
+            @keyframes floatUp {
+                0% {
+                    transform: translateY(0) rotate(0deg);
+                    opacity: 0.8;
+                }
+                50% {
+                    transform: translateY(-50vh) rotate(180deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(-120vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(floatStyle);
+        
+        // Cerrar modales al hacer clic fuera
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
+        
+        // Efecto de scroll suave para elementos
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fadeInUp 0.8s ease-out';
+                }
+            });
+        }, observerOptions);
+        
+        // Observar elementos para animación al scroll
+        document.addEventListener('DOMContentLoaded', function() {
+            const elementsToAnimate = document.querySelectorAll('.event-info, .countdown-section, .photo-gallery, .message-section, .rsvp-section, .parents-section');
+            elementsToAnimate.forEach(el => {
+                observer.observe(el);
+            });
+        });
+        
+        // Cambio de colores dinámico del fondo
+        let colorIndex = 0;
+        const gradientColors = [
+            'linear-gradient(135deg, rgba(135, 206, 235, 0.95) 0%, rgba(152, 228, 255, 0.95) 20%, rgba(255, 248, 220, 0.95) 40%, rgba(255, 228, 181, 0.95) 60%, rgba(240, 230, 140, 0.95) 80%, rgba(135, 206, 235, 0.95) 100%)',
+            'linear-gradient(135deg, rgba(255, 182, 193, 0.95) 0%, rgba(255, 218, 185, 0.95) 20%, rgba(240, 248, 255, 0.95) 40%, rgba(152, 251, 152, 0.95) 60%, rgba(135, 206, 235, 0.95) 80%, rgba(255, 182, 193, 0.95) 100%)',
+            'linear-gradient(135deg, rgba(78, 205, 196, 0.95) 0%, rgba(255, 215, 0, 0.95) 20%, rgba(255, 107, 107, 0.95) 40%, rgba(152, 228, 255, 0.95) 60%, rgba(240, 230, 140, 0.95) 80%, rgba(78, 205, 196, 0.95) 100%)'
+        ];
+        
+        function changeBackgroundGradient() {
+            const container = document.querySelector('.container');
+            colorIndex = (colorIndex + 1) % gradientColors.length;
+            
+            // Crear el nuevo background con patrones
+            const newBackground = `
+                radial-gradient(circle at 20% 50%, rgba(78, 205, 196, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+                ${gradientColors[colorIndex]}
+            `;
+            
+            container.style.backgroundImage = newBackground;
+        }
+        
+        // Cambiar gradiente cada 10 segundos
+        setInterval(changeBackgroundGradient, 10000);
+        
+        // Efecto de cursor personalizado
+        const cursor = document.createElement('div');
+        cursor.style.cssText = `
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background: radial-gradient(circle, rgba(78, 205, 196, 0.8) 0%, rgba(78, 205, 196, 0.2) 70%, transparent 100%);
+            border-radius: 50%;
+            pointer-events: none;
+            z-index: 9999;
+            transition: transform 0.1s ease;
+        `;
+        document.body.appendChild(cursor);
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX - 10 + 'px';
+            cursor.style.top = e.clientY - 10 + 'px';
+        });
+        
+        document.addEventListener('mousedown', () => {
+            cursor.style.transform = 'scale(1.5)';
+        });
+        
+        document.addEventListener('mouseup', () => {
+            cursor.style.transform = 'scale(1)';
+        });
+        
+        // Efecto de sacudida suave al tocar elementos interactivos
+        const interactiveElements = document.querySelectorAll('button, .rsvp-button, .map-button, .gallery-image');
+        
+        interactiveElements.forEach(element => {
+            element.addEventListener('mouseenter', function() {
+                this.style.animation = 'gentleShake 0.5s ease-in-out';
+            });
+            
+            element.addEventListener('animationend', function() {
+                this.style.animation = '';
+            });
+        });
+        
+        // CSS para la sacudida suave
+        const shakeStyle = document.createElement('style');
+        shakeStyle.textContent = `
+            @keyframes gentleShake {
+                0%, 100% { transform: translateX(0); }
+                25% { transform: translateX(-2px); }
+                75% { transform: translateX(2px); }
+            }
+        `;
+        document.head.appendChild(shakeStyle);
+        
+        // Sonidos de interacción (opcional)
+        function playClickSound() {
+            // Crear un sonido sintético suave
+            const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            const oscillator = audioContext.createOscillator();
+            const gainNode = audioContext.createGain();
+            
+            oscillator.connect(gainNode);
+            gainNode.connect(audioContext.destination);
+            
+            oscillator.frequency.setValueAtTime(800, audioContext.currentTime);
+            oscillator.frequency.exponentialRampToValueAtTime(400, audioContext.currentTime + 0.1);
+            
+            gainNode.gain.setValueAtTime(0, audioContext.currentTime);
+            gainNode.gain.linearRampToValueAtTime(0.1, audioContext.currentTime + 0.01);
+            gainNode.gain.exponentialRampToValueAtTime(0.001, audioContext.currentTime + 0.1);
+            
+            oscillator.start(audioContext.currentTime);
+            oscillator.stop(audioContext.currentTime + 0.1);
+        }
+        
+        // Agregar sonido a elementos interactivos
+        document.querySelectorAll('button, .rsvp-button, .map-button').forEach(element => {
+            element.addEventListener('click', playClickSound);
+        });
+        
+        // Efecto de nieve/pétalos cayendo ocasionalmente
+        function createFallingPetal() {
+            const petal = document.createElement('div');
+            petal.style.cssText = `
+                position: fixed;
+                top: -20px;
+                left: ${Math.random() * 100}%;
+                width: 15px;
+                height: 15px;
+                background: rgba(255, 182, 193, 0.7);
+                border-radius: 50% 0 50% 0;
+                pointer-events: none;
+                z-index: 5;
+                animation: petalFall ${Math.random() * 3 + 4}s linear forwards;
+                transform: rotate(${Math.random() * 360}deg);
+            `;
+            
+            document.body.appendChild(petal);
+            
+            setTimeout(() => {
+                petal.remove();
+            }, 7000);
+        }
+        
+        // CSS para pétalos cayendo
+        const petalStyle = document.createElement('style');
+        petalStyle.textContent = `
+            @keyframes petalFall {
+                0% {
+                    transform: translateY(-20px) rotate(0deg);
+                    opacity: 1;
+                }
+                100% {
+                    transform: translateY(100vh) rotate(360deg);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(petalStyle);
+        
+        // Crear pétalos ocasionalmente
+        setInterval(() => {
+            if (Math.random() > 0.7) { // 30% de probabilidad
+                createFallingPetal();
+            }
+        }, 2000);
+        
+        // Mensaje de bienvenida animado
+        function showWelcomeMessage() {
+            const welcome = document.createElement('div');
+            welcome.style.cssText = `
+                position: fixed;
+                top: 50%;
+                left: 50%;
+                transform: translate(-50%, -50%);
+                background: linear-gradient(135deg, rgba(78, 205, 196, 0.95), rgba(255, 215, 0, 0.95));
+                padding: 20px 30px;
+                border-radius: 20px;
+                color: white;
+                font-family: 'Dancing Script', cursive;
+                font-size: 1.5rem;
+                text-align: center;
+                z-index: 10000;
+                animation: welcomeFade 4s ease-in-out forwards;
+                box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            `;
+            welcome.innerHTML = '🌺 ¡Bienvenido a la celebración de Aisha Seyran! 🌺';
+            
+            document.body.appendChild(welcome);
+            
+            setTimeout(() => {
+                welcome.remove();
+            }, 4000);
+        }
+        
+        // CSS para mensaje de bienvenida
+        const welcomeStyle = document.createElement('style');
+        welcomeStyle.textContent = `
+            @keyframes welcomeFade {
+                0% { opacity: 0; transform: translate(-50%, -50%) scale(0.8); }
+                20% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+                80% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+                100% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+            }
+        `;
+        document.head.appendChild(welcomeStyle);
+        
+        // Mostrar mensaje de bienvenida después de cargar
+        window.addEventListener('load', () => {
+            setTimeout(showWelcomeMessage, 1000);
+        });
+        
+        // Prevenir zoom en dispositivos móviles
+        document.addEventListener('gesturestart', function (e) {
+            e.preventDefault();
+        });
+        
+        document.addEventListener('gesturechange', function (e) {
+            e.preventDefault();
+        });
+        
+        document.addEventListener('gestureend', function (e) {
+            e.preventDefault();
+        });
+        
+        // Optimización para dispositivos móviles
+        if (/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)) {
+            // Reducir animaciones en móviles para mejor rendimiento
+            document.documentElement.style.setProperty('--animation-duration', '0.3s');
+            
+            // Desactivar cursor personalizado en móviles
+            cursor.style.display = 'none';
+            
+            // Mensaje táctil mejorado
+            document.addEventListener('touchstart', function(e) {
+                const touch = e.touches[0];
+                const ripple = document.createElement('div');
+                ripple.style.cssText = `
+                    position: fixed;
+                    width: 40px;
+                    height: 40px;
+                    border-radius: 50%;
+                    background: rgba(78, 205, 196, 0.3);
+                    left: ${touch.clientX - 20}px;
+                    top: ${touch.clientY - 20}px;
+                    pointer-events: none;
+                    animation: touchRipple 0.6s ease-out;
+                    z-index: 9999;
+                `;
+                
+                document.body.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+            
+            const touchStyle = document.createElement('style');
+            touchStyle.textContent = `
+                @keyframes touchRipple {
+                    0% {
+                        transform: scale(0);
+                        opacity: 1;
+                    }
+                    100% {
+                        transform: scale(3);
+                        opacity: 0;
+                    }
+                }
+            `;
+            document.head.appendChild(touchStyle);
+        }
+    </script>
+</body>
+</html>
